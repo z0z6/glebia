@@ -27,4 +27,8 @@ t('pędzel zmienia tylko obszar pod sobą', () => {
 });
 t('odwracanie i dopasowanie rozmiaru', () => { assert.equal(D.invert(step()).data[0], 55); assert.deepEqual(D.fit(4000, 2000, 1000), { w: 1000, h: 500 }); assert.deepEqual(D.fit(100, 50, 1000), { w: 100, h: 50 }); });
 t('w paczce są model, biblioteki i fonty', () => { const a = path.join(__dirname, '..', 'src', 'app'); assert(fs.statSync(path.join(a, 'model', 'depth.onnx')).size > 3e7); for (const f of ['ort/ort.wasm.min.js', 'ort/ort-wasm-simd-threaded.wasm', 'ort/ort-wasm-simd-threaded.mjs', 'fonts/geist-latin-ext.woff2']) assert(fs.existsSync(path.join(a, 'vendor', f)), f); });
+t('Capacitor: narzędzie, silnik i wtyczki z tej samej wersji głównej', () => {
+  const v = ['cli', 'core', 'android', 'filesystem', 'share'].map((p) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'node_modules', '@capacitor', p, 'package.json'))).version);
+  assert.equal(new Set(v.map((x) => x.split('.')[0])).size, 1, v.join(', '));
+});
 console.log(`\n${n} testów OK`);
