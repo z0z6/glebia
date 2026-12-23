@@ -7,6 +7,8 @@ const { pathToFileURL } = require('url');
 const APP = path.join(__dirname, '..', 'app');
 app.setName('Głębia');
 app.commandLine.appendSwitch('lang', 'pl');
+// Bez karty graficznej (stary sprzęt, maszyna wirtualna) efekt rysuje procesor; okno ładuje tylko pliki aplikacji
+app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 if (process.platform === 'win32') app.setAppUserModelId('pl.z0z6.glebia');
 // Portable (Windows): ustawienia obok pliku .exe
 if (process.env.GLEBIA_DATA_DIR) app.setPath('userData', process.env.GLEBIA_DATA_DIR);

@@ -167,5 +167,5 @@ try {
   stage.classList.add('is-intro'); $('#side').classList.add('is-off'); $('.rail').hidden = true;
   if (Platform.touch && !matchMedia('(prefers-reduced-motion: reduce)').matches) motion.setMode('auto');
   new ResizeObserver(layout).observe(stage); layout();
-} catch (e) { console.error(e); $('#intro').querySelector('p').textContent = 'Aplikacja potrzebuje akceleracji grafiki (WebGL), a to urządzenie jej nie udostępnia.'; }
+} catch (e) { console.error(e); $('#side').classList.add('is-off'); $('.rail').hidden = true; $$('#intro button, #intro .intro__hint').forEach((n) => n.remove()); $('#intro').querySelector('p').textContent = 'Aplikacja potrzebuje akceleracji grafiki (WebGL), a to urządzenie jej nie udostępnia.'; }
 window.__app = { S, openImage, setTab, get gfx() { return gfx; }, get motion() { return motion; } };
