@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="graphite-glass" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'">
+<title>Głębia</title>
+<link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="components.css"><link rel="stylesheet" href="app.css">
+</head>
+<body class="t-app">
+<header class="bar">
+  <span class="bar__name">Głębia</span><span class="bar__file t-caption" id="fileName"></span>
+  <span class="bar__win" id="winButtons" hidden>
+    <button data-win="minimize" aria-label="Minimalizuj"></button><button data-win="maximize" aria-label="Maksymalizuj"></button><button data-win="close" aria-label="Zamknij"></button>
+  </span>
+</header>
+<main class="body">
+  <nav class="t-rail rail" aria-label="Narzędzia">
+    <button class="t-rail__btn is-active" data-tab="view"><svg class="t-icon" viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span>Efekt</span></button>
+    <button class="t-rail__btn" data-tab="depth"><svg class="t-icon" viewBox="0 0 24 24"><path d="m14 6 4 4L8.5 19.5 4 20l.5-4.5z"/><path d="m13 7 4 4"/></svg><span>Głębia</span></button>
+    <button class="t-rail__btn" data-tab="export"><svg class="t-icon" viewBox="0 0 24 24"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 14v5h14v-5"/></svg><span>Zapisz</span></button>
+    <button class="t-rail__btn rail__end" id="mode"><svg class="t-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Motyw</span></button>
+  </nav>
+  <section class="stage" id="stage">
+    <canvas id="view"></canvas>
+    <div class="ring" id="ring" hidden></div>
+    <div class="t-panel busy" id="busy" hidden role="status"><i class="spin"></i><span id="busyText"></span></div>
+    <div class="t-panel intro" id="intro">
+      <h1 class="t-display">Ożyw zdjęcie</h1>
+      <p>Wybierz obraz, a zacznie obracać się za <span class="only-desktop">kursorem</span><span class="only-mobile">palcem</span> jak trójwymiarowe. Wszystko dzieje się na tym urządzeniu.</p>
+      <button class="t-btn t-btn--primary" data-open>Wybierz zdjęcie</button>
+      <p class="intro__hint only-desktop">Możesz je też przeciągnąć na okno albo wkleić skrótem Ctrl+V.</p>
+    </div>
+    <div class="drop" id="drop" hidden>Upuść zdjęcie</div>
+  </section>
+  <aside class="t-panel side" id="side">
+    <div class="tab" data-panel="view">
+      <h2 class="t-title">Efekt</h2>
+      <label class="field"><span>Siła<output id="oStrength"></output></span><input type="range" id="strength" min="0" max="100"></label>
+      <label class="field"><span>Punkt obrotu<output id="oFocus"></output></span><input type="range" id="focus" min="0" max="100"><small><b>stoi tło</b><b>stoi przód</b></small></label>
+      <div class="field"><span>Ruch</span><div class="t-seg" id="motion"><button data-v="pointer" class="is-active"><span class="only-desktop">Myszka</span><span class="only-mobile">Palec</span></button><button data-v="auto">Samo</button><button data-v="gyro" class="only-mobile">Telefon</button></div></div>
+    </div>
+    <div class="tab" data-panel="depth" hidden>
+      <h2 class="t-title">Mapa głębi</h2>
+      <p class="note">Jasne jest blisko, ciemne daleko. Jeśli AI się pomyli, popraw mapę pędzlem.</p>
+      <div class="t-seg" id="tool"><button data-v="near" class="is-active">Bliżej</button><button data-v="far">Dalej</button><button data-v="smooth">Wygładź</button></div>
+      <label class="field"><span>Rozmiar pędzla<output id="oSize"></output></span><input type="range" id="size" min="2" max="40" value="10"></label>
+      <label class="field"><span>Nacisk<output id="oPower"></output></span><input type="range" id="power" min="5" max="100" value="40"></label>
+      <div class="row"><button class="t-btn t-btn--secondary" id="undo" disabled>Cofnij</button><button class="t-btn t-btn--secondary" id="invert">Odwróć</button></div>
+      <div class="row"><button class="t-btn t-btn--secondary" id="redo">Policz od nowa</button><button class="t-btn t-btn--secondary" id="loadDepth">Wczytaj mapę</button></div>
+    </div>
+    <div class="tab" data-panel="export" hidden>
+      <h2 class="t-title">Zapisz</h2>
+      <button class="t-tile tile" data-export="facebook"><span><b class="t-tile__title">Post na Facebooka</b><small>Dwa pliki: zdjęcie i mapa. Przeciągnij oba naraz do nowego posta na komputerze.</small></span></button>
+      <button class="t-tile tile" data-export="html"><span><b class="t-tile__title">Strona HTML</b><small>Jeden plik, który rusza się za myszką w każdej przeglądarce.</small></span></button>
+      <button class="t-tile tile" data-export="video"><span><b class="t-tile__title">Film</b><small>Zapętlone 5 sekund kołysania, np. na rolkę lub relację.</small></span></button>
+    </div>
+    <button class="t-btn t-btn--secondary side__open" data-open>Otwórz inne zdjęcie</button>
+  </aside>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="depthFile" accept="image/*" hidden>
+<script src="vendor/capacitor.js"></script>
+<script src="depth-ops.js"></script><script src="parallax.js"></script><script src="motion.js"></script>
+<script src="demo.js"></script><script src="platform.js"></script><script src="export.js"></script><script src="app.js"></script>
+</body>
+</html>

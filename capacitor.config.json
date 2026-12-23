@@ -1,0 +1,7 @@
+{
+  "appId": "pl.z0z6.glebia",
+  "appName": "Głębia",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "captureInput": false, "webContentsDebuggingEnabled": false },
+  "server": { "androidScheme": "https" }
+}

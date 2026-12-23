@@ -1,0 +1,223 @@
+/* =====================================================================
+   COMPONENTS — niezależne od motywu; czytają tylko tokeny z themes.css
+   Prefiks .t-  ·  stany: .is-active / .is-on / [aria-pressed="true"]
+   ===================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.t-app {
+  background: var(--bg); color: var(--text);
+  font: var(--fw-body) var(--fs-body)/1.45 var(--font-ui);
+  -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01";
+}
+.t-app :where(button, input, textarea, select) { font: inherit; color: inherit; }
+.t-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Typografia ---------- */
+.t-display { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--ls-display); font-size: var(--fs-display); line-height: 1.08; margin: 0; }
+.t-hero    { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--ls-display); font-size: var(--fs-hero); line-height: 1.04; margin: 0; }
+.t-hero .t-muted, .t-display .t-muted { color: var(--text-3); }
+.t-title { font-size: var(--fs-title); font-weight: var(--fw-head); letter-spacing: -0.01em; margin: 0; }
+.t-head  { font-size: var(--fs-head); font-weight: var(--fw-head); margin: 0; }
+.t-label { font-family: var(--label-font); font-size: var(--fs-caption); font-weight: 500; letter-spacing: var(--ls-label); text-transform: var(--label-transform); color: var(--text-2); }
+.t-caption { font-size: var(--fs-caption); color: var(--text-3); }
+.t-muted { color: var(--text-2); }
+.t-mono  { font-family: var(--font-mono); }
+
+/* ---------- Powierzchnie ---------- */
+.t-card {
+  background: var(--surface); border: var(--card-border); border-radius: var(--r-lg);
+  padding: var(--pad-card); box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.15); backdrop-filter: blur(var(--blur)) saturate(1.15);
+}
+.t-card--flat   { box-shadow: none; }
+.t-card--raised { background: var(--surface-raised); }
+.t-card--inset  { background: var(--surface-2); box-shadow: var(--shadow-inset); border-color: transparent; }
+.t-card--inv    { background: var(--surface-inv); color: var(--on-inv); border-color: transparent; }
+.t-card--inv .t-label, .t-card--inv .t-caption { color: color-mix(in srgb, var(--on-inv) 55%, transparent); }
+.t-panel { background: var(--surface); border: var(--card-border); border-radius: var(--r-xl); box-shadow: var(--shadow-2);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.15); backdrop-filter: blur(var(--blur)) saturate(1.15); }
+.t-divider { height: 1px; background: var(--line); border: 0; margin: 12px 0; }
+
+/* ---------- Przyciski ---------- */
+.t-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 20px; border-radius: var(--r-pill); border: 0; cursor: pointer;
+  font-weight: 600; font-size: var(--fs-small); white-space: nowrap;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.t-btn:active { transform: scale(.98); }
+.t-btn:focus-visible, .t-icon-btn:focus-visible, .t-seg button:focus-visible, .t-nav-item:focus-visible { outline: none; box-shadow: var(--focus); }
+.t-btn--primary   { background: var(--primary); color: var(--on-primary); }
+.t-btn--accent    { background: var(--accent); color: var(--on-accent); }
+.t-btn--accent:hover { background: var(--accent-hover); }
+.t-btn--secondary { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); }
+.t-btn--ghost     { background: transparent; color: var(--text-2); }
+.t-btn--block     { width: 100%; height: 50px; }
+.t-icon-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
+  background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+}
+.t-icon-btn--sm { width: 36px; height: 36px; }
+.t-icon-btn--primary { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.t-icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: var(--stroke); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Segmented control ---------- */
+.t-seg { display: flex; padding: 4px; gap: 4px; border-radius: var(--r-pill); background: var(--track-bg); box-shadow: var(--track-shadow); }
+.t-seg button {
+  flex: 1; height: 44px; border: 0; background: transparent; border-radius: var(--r-pill); cursor: pointer;
+  font-family: var(--label-font); font-size: var(--fs-caption); font-weight: 600; letter-spacing: var(--ls-label);
+  text-transform: var(--label-transform); color: var(--text-2);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.t-seg button.is-active { background: var(--thumb-bg); color: var(--thumb-fg); box-shadow: var(--thumb-shadow); }
+
+/* ---------- Przełącznik ---------- */
+.t-switch { width: 46px; height: 28px; border-radius: var(--r-pill); background: var(--track-bg); box-shadow: var(--track-shadow), inset 0 0 0 1px var(--line); position: relative; border: 0; cursor: pointer; }
+.t-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-raised); box-shadow: var(--shadow-1); transition: transform var(--dur) var(--ease); }
+.t-switch.is-on { background: var(--primary); }
+.t-switch.is-on::after { transform: translateX(18px); background: var(--on-primary); }
+
+/* ---------- Chip / kropka / licznik ---------- */
+.t-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill);
+  background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-caption); font-weight: 500; color: var(--text);
+  white-space: nowrap; flex: none;
+}
+.t-chip--label { font-family: var(--label-font); letter-spacing: var(--ls-label); text-transform: var(--label-transform); }
+.t-chip--accent { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600; }
+.t-chip--glass  { background: var(--accent-soft); color: var(--on-accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+.t-chip--action { height: 38px; padding: 0 16px; font-size: var(--fs-small); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); }
+.t-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+.t-dot--positive { background: var(--positive); }
+.t-badge {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill); display: inline-grid; place-items: center;
+  font-size: 11px; font-weight: 600; background: var(--surface-2); color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.t-badge--strong { background: var(--primary); color: var(--on-primary); }
+
+/* ---------- Pola ---------- */
+.t-input {
+  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: var(--r-sm);
+  background: var(--surface-2); box-shadow: var(--shadow-inset); color: var(--text-3); font-size: var(--fs-small); flex: none;
+}
+.t-input input { all: unset; flex: 1; color: var(--text); }
+.t-input--pill { border-radius: var(--r-pill); }
+.t-composer { background: var(--surface-raised); border-radius: var(--r-lg); padding: 14px; box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); }
+.t-composer__text { color: var(--text-3); min-height: 44px; font-size: var(--fs-body); }
+.t-composer__bar { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Kafel funkcji / statystyka ---------- */
+.t-tile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r-md); background: var(--surface); border: var(--card-border); box-shadow: var(--shadow-1); }
+.t-tile__icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-raised); box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line); flex: none; }
+.t-tile__title { font-weight: 600; font-size: var(--fs-small); }
+.t-tile__sub { font-size: var(--fs-caption); color: var(--text-3); }
+.t-stat { padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface-2); }
+.t-stat__value { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--ls-display); font-size: var(--fs-title); font-variant-numeric: tabular-nums; }
+.t-stat__label { font-size: var(--fs-caption); color: var(--text-3); }
+.t-kpi { font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: var(--ls-display); font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ---------- Suwak segmentowy ---------- */
+.t-slider { position: relative; height: 56px; border-radius: var(--r-pill); background: var(--track-bg); box-shadow: var(--track-shadow); overflow: hidden;
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), var(--line-strong) calc(20% - 1px) 20%); }
+.t-slider__fill { position: absolute; inset: 4px auto 4px 4px; width: var(--value, 60%); border-radius: var(--r-pill); background: var(--thumb-bg); color: var(--thumb-fg); box-shadow: var(--thumb-shadow);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Nawigacja boczna ---------- */
+.t-rail { width: 56px; padding: 10px 6px; border-radius: var(--r-lg); background: var(--surface-inv); color: color-mix(in srgb, var(--on-inv) 70%, transparent);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.t-rail__btn { width: 44px; height: 44px; border-radius: var(--r-sm); display: grid; place-items: center; }
+.t-rail__btn.is-active { background: color-mix(in srgb, var(--on-inv) 14%, transparent); color: var(--on-inv); }
+.t-rail--light { background: var(--surface); color: var(--text-2); border: var(--card-border); box-shadow: var(--shadow-1); border-radius: var(--r-pill); }
+.t-rail--light .t-rail__btn { border-radius: 50%; }
+.t-rail--light .t-rail__btn.is-active { background: var(--surface-raised); color: var(--text); box-shadow: var(--shadow-1); }
+.t-nav { display: flex; flex-direction: column; gap: 2px; }
+.t-nav-section { font-size: var(--fs-caption); color: var(--text-3); padding: 14px 12px 6px; }
+.t-nav-item {
+  flex: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: var(--r-sm);
+  color: var(--text); font-size: var(--fs-small); font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.t-nav-item .t-icon { color: var(--text-2); }
+.t-nav-item > .t-badge, .t-nav-item > .t-end { margin-left: auto; }
+.t-nav-item:hover { background: var(--surface-2); }
+.t-nav-item.is-active { background: var(--nav-active-bg); color: var(--nav-active-fg); box-shadow: var(--nav-active-shadow); }
+.t-nav-item.is-active .t-icon { color: currentColor; }
+.t-nav--pill .t-nav-item { border-radius: var(--r-pill); }
+.t-tree { margin-left: 18px; padding-left: 12px; border-left: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 2px; }
+.t-tree .t-nav-item { height: 36px; color: var(--text-2); }
+.t-tree .t-nav-item.is-active { background: var(--nav-sub-active-bg); color: var(--text); box-shadow: var(--shadow-1); }
+
+/* ---------- Zakładki ---------- */
+.t-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); }
+.t-tabs a { padding: 10px 0; color: var(--text-3); font-size: var(--fs-small); text-decoration: none; position: relative; }
+.t-tabs a.is-active { color: var(--text); }
+.t-tabs a.is-active::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 70%; height: 2px; border-radius: 2px; background: var(--text); }
+
+/* ---------- Czat ---------- */
+.t-bubble { max-width: 82%; padding: 12px 16px; border-radius: var(--r-md); font-size: var(--fs-body); line-height: 1.45; }
+.t-bubble--user { margin-left: auto; background: var(--bubble-user-bg); color: var(--bubble-user-fg); }
+.t-bubble--ai { background: transparent; padding-left: 0; }
+.t-typing { display: inline-flex; gap: 4px; padding: 6px 10px; border-radius: var(--r-pill); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line); }
+.t-typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--text); opacity: .3; animation: t-blink 1.2s infinite; }
+.t-typing i:nth-child(2) { animation-delay: .2s; } .t-typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes t-blink { 40% { opacity: 1; } }
+
+/* ---------- Arkusz dolny / modal ---------- */
+.t-sheet { background: var(--surface); border-radius: var(--r-xl) var(--r-xl) 0 0; padding: 10px var(--pad-screen) var(--pad-screen); box-shadow: 0 -8px 30px rgba(0,0,0,.06); border-top: var(--card-border); }
+.t-sheet__handle { width: 44px; height: 4px; border-radius: 4px; background: var(--line-strong); margin: 0 auto 14px; }
+.t-overlay { position: absolute; inset: 0; background: var(--overlay); }
+.t-modal { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-2); padding: 24px; }
+
+/* ---------- Słupki: widmo / fala / meter ---------- */
+.t-bars { display: flex; align-items: flex-end; gap: 3px; height: 44px; }
+.t-bars i { width: 2px; border-radius: 2px; background: var(--text); height: var(--h, 50%); }
+.t-bars--fill { justify-content: space-between; }
+.t-bars i.is-accent { background: var(--accent); }
+.t-bars--wave { align-items: center; }
+.t-bars--wave i.is-dim { background: var(--text-3); opacity: .5; }
+.t-meter { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.t-meter > i { display: block; height: 100%; width: var(--value, 50%); background: var(--text); border-radius: inherit; }
+
+/* =====================================================================
+   SYGNATURY MOTYWÓW (elementy dekoracyjne — używaj w swoim motywie)
+   ===================================================================== */
+
+/* Dot Matrix: ilustracja liniowa + wskaźnik czerwonej kropki */
+.t-lineart { stroke: var(--art-stroke); fill: none; stroke-width: 1.2; }
+.t-lineart .is-accent { fill: var(--accent); stroke: none; }
+.t-red-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* Halftone: rastrowa kula z kropek i chromowany orb */
+.t-halftone {
+  --dot: var(--text); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, var(--dot) 1.15px, transparent 1.6px) 0 0 / 9px 9px;
+  -webkit-mask: radial-gradient(circle, #000 0 30%, rgba(0,0,0,.55) 52%, transparent 70%);
+          mask: radial-gradient(circle, #000 0 30%, rgba(0,0,0,.55) 52%, transparent 70%);
+}
+.t-halftone--soft { --dot: var(--text-3); }
+.t-orb {
+  aspect-ratio: 1; border-radius: 50%; position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 34% 24%, #fff 0 10%, rgba(255,255,255,0) 32%),
+    radial-gradient(circle at 60% 62%, var(--accent) 0 9%, rgba(0,0,0,0) 22%),
+    radial-gradient(circle at 52% 55%, #3a3a3a 0 18%, rgba(60,60,60,0) 46%),
+    radial-gradient(circle at 50% 50%, #e9e9e9 0 40%, #bdbdbd 72%, #dcdcdc 100%);
+  filter: saturate(1.05); box-shadow: inset 0 -10px 30px rgba(0,0,0,.12), 0 20px 40px rgba(0,0,0,.08);
+}
+.t-orb::after { content: ""; position: absolute; inset: 0; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: inherit; }
+.t-orb-field { position: relative; display: grid; place-items: center; }
+.t-orb-field::before { content: ""; position: absolute; inset: -18%; border-radius: 50%;
+  background: radial-gradient(circle, var(--text-3) 1px, transparent 1.4px) 0 0 / 8px 8px;
+  -webkit-mask: radial-gradient(circle, transparent 38%, #000 44%, transparent 70%); mask: radial-gradient(circle, transparent 38%, #000 44%, transparent 70%); opacity: .7; }
+
+/* Graphite Glass: światła okna, pionowa etykieta mono */
+.t-traffic { display: inline-flex; gap: 7px; }
+.t-traffic i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.15); }
+.t-traffic i:nth-child(1) { background: #E79EA5; } .t-traffic i:nth-child(2) { background: #E9CF8E; } .t-traffic i:nth-child(3) { background: #9DD8B9; }
+.t-vlabel { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--text-3); }
+
+/* Mist Menu: logo ze „sparkle” */
+.t-sparkle { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+
+@media (prefers-reduced-motion: reduce) { .t-app * { animation: none !important; transition: none !important; } }

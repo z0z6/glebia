@@ -1,0 +1,77 @@
+/* =====================================================================
+   THEMES — wspólny kontrakt tokenów
+   Użycie:  <html data-theme="dot-matrix" data-mode="light|dark">
+   Motywy:  dot-matrix · halftone · graphite-glass · mist-menu · orange
+   Komponenty (components.css) czytają WYŁĄCZNIE te zmienne,
+   więc zmiana motywu = zmiana atrybutu data-theme.
+   ===================================================================== */
+
+/* ---------- Wartości domyślne (neutralne) + typografia bazowa ---------- */
+:root {
+  --font-ui: "Inter Variable", "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-ui);
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fs-hero: 40px;  --fs-display: 30px; --fs-title: 20px; --fs-head: 15px;
+  --fs-body: 14px;  --fs-small: 13px;   --fs-caption: 11px; --fs-micro: 10px;
+  --fw-display: 700; --fw-head: 600; --fw-body: 450;
+  --ls-display: -0.02em; --ls-label: 0.08em;
+  --label-transform: uppercase; --label-font: var(--font-ui);
+
+  --stroke: 1.5px;
+  --gap: 12px; --pad-card: 18px; --pad-screen: 20px;
+  --dur: 180ms; --ease: cubic-bezier(.2,.8,.2,1);
+  --blur: 0px;
+}
+
+/* =====================================================================
+   3. GRAPHITE GLASS — monochromatyczne matowe szkło, grafitowa szyna
+   ===================================================================== */
+[data-theme="graphite-glass"] {
+  --bg: #B4B4B6;          --surface: rgba(210,210,212,.72); --surface-2: rgba(0,0,0,.055);
+  --surface-raised: rgba(255,255,255,.42);
+  --surface-inv: #2A2A2C; --on-inv: #E9E9EA;
+  --text: #1D1D1F; --text-2: #48484C; --text-3: #7A7A7E;
+  --line: rgba(0,0,0,.10); --line-strong: rgba(0,0,0,.18); --art-stroke: rgba(0,0,0,.22);
+  --accent: #5FD6A4; --accent-hover: #46C38F; --accent-soft: rgba(95,214,164,.22); --on-accent: #0D3A28;
+  --positive: #3FBF8A;
+  --primary: #2A2A2C; --on-primary: #F2F2F3;
+  --overlay: rgba(60,60,64,.35);
+  --blur: 24px;
+
+  --font-ui: "Geist Variable", "Geist", "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-display: var(--font-ui);
+  --fw-display: 300; --ls-display: -0.035em;
+  --label-transform: none; --ls-label: 0; --label-font: var(--font-ui);
+
+  --r-xs: 8px; --r-sm: 10px; --r-md: 14px; --r-lg: 18px; --r-xl: 24px; --r-screen: 28px; --r-pill: 999px;
+  --shadow-1: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 2px rgba(0,0,0,.08);
+  --shadow-2: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.14);
+  --shadow-inset: inset 0 1px 2px rgba(0,0,0,.10), inset 0 -1px 0 rgba(255,255,255,.35);
+  --card-border: 1px solid rgba(255,255,255,.38);
+
+  --track-bg: var(--surface-2); --track-shadow: var(--shadow-inset);
+  --thumb-bg: linear-gradient(180deg, rgba(255,255,255,.75), rgba(232,242,238,.55));
+  --thumb-fg: var(--text); --thumb-shadow: var(--shadow-1), 0 0 0 1px rgba(95,214,164,.35);
+  --nav-active-bg: linear-gradient(180deg, rgba(255,255,255,.62), rgba(228,240,235,.40));
+  --nav-active-fg: var(--text);
+  --nav-active-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(170,225,205,.55), 0 4px 14px rgba(0,0,0,.08);
+  --nav-sub-active-bg: rgba(0,0,0,.08);
+  --bubble-user-bg: var(--surface-inv); --bubble-user-fg: var(--on-inv);
+  --focus: 0 0 0 3px rgba(95,214,164,.40);
+}
+[data-theme="graphite-glass"][data-mode="dark"] {
+  --bg: #161618; --surface: rgba(42,42,46,.72); --surface-2: rgba(255,255,255,.06);
+  --surface-raised: rgba(255,255,255,.08);
+  --surface-inv: #0B0B0C; --on-inv: #E9E9EA;
+  --text: #EDEDEE; --text-2: #A6A6AB; --text-3: #6E6E73;
+  --line: rgba(255,255,255,.08); --line-strong: rgba(255,255,255,.14); --art-stroke: rgba(255,255,255,.18);
+  --primary: #EDEDEE; --on-primary: #161618; --on-accent: #9BF2CC; --accent-soft: rgba(95,214,164,.16);
+  --card-border: 1px solid rgba(255,255,255,.07);
+  --shadow-1: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(0,0,0,.4);
+  --shadow-2: inset 0 1px 0 rgba(255,255,255,.06), 0 24px 60px rgba(0,0,0,.5);
+  --thumb-bg: linear-gradient(180deg, rgba(255,255,255,.16), rgba(95,214,164,.10));
+  --nav-active-bg: linear-gradient(180deg, rgba(255,255,255,.14), rgba(95,214,164,.08));
+  --nav-active-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(95,214,164,.30);
+}
+

@@ -1,0 +1,74 @@
+{
+  "name": "glebia",
+  "productName": "Głębia",
+  "version": "0.1.0",
+  "description": "Głębia – zamienia zwykłe zdjęcie w zdjęcie 3D, które rusza się za myszką. Mapę głębi liczy AI na urządzeniu, bez internetu.",
+  "main": "src/main/main.js",
+  "author": "z0z6",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.js",
+    "postinstall": "node scripts/copy-vendor.js",
+    "start": "electron .",
+    "test": "node test/run-tests.js",
+    "test:e2e": "node test/e2e.js",
+    "dist:linux": "electron-builder --linux AppImage --publish never",
+    "dist:win": "electron-builder --win portable --publish never",
+    "android:www": "node scripts/build-android-www.js"
+  },
+  "build": {
+    "appId": "pl.z0z6.glebia",
+    "productName": "Głębia",
+    "artifactName": "Glebia-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE*",
+      "!**/*.map",
+      "!node_modules/**/*"
+    ],
+    "publish": null,
+    "electronLanguages": [
+      "pl",
+      "en-US"
+    ],
+    "afterPack": "build/afterPack.js",
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "executableName": "glebia",
+      "icon": "build/icon.png",
+      "category": "Graphics",
+      "synopsis": "Zdjęcia 3D ruszające się za myszką",
+      "syncDesktopName": true
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Glebia-${version}-portable.exe"
+    }
+  },
+  "desktopName": "glebia.desktop",
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "onnxruntime-web": "^1.31.1"
+  }
+}
