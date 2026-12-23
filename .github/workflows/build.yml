@@ -33,6 +33,7 @@ jobs:
       - run: npm ci
       - run: npm run dist:linux
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: node scripts/check-package.js dist/linux-unpacked/resources/app.asar
       - uses: actions/upload-artifact@v4
         with: { name: Glebia-linux-AppImage, path: dist/*.AppImage, if-no-files-found: error }
 
@@ -44,8 +45,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: node node_modules/electron/install.js
+      - name: Cała aplikacja na Windowsie (AI, pędzel, zapis)
+        run: npm run test:e2e
       - run: npm run dist:win
         env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - run: node scripts/check-package.js dist/win-unpacked/resources/app.asar
       - uses: actions/upload-artifact@v4
         with: { name: Glebia-windows-portable, path: dist/*portable.exe, if-no-files-found: error }
 
@@ -91,6 +96,10 @@ jobs:
             ./gradlew assembleDebug --no-daemon
             cp app/build/outputs/apk/debug/app-debug.apk ../dist/Glebia-$VERSION-android-debug.apk
           fi
+      - name: Zawartość i podpis APK
+        run: |
+          node scripts/check-package.js dist/*.apk
+          $(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner verify --print-certs dist/*.apk
       - uses: actions/upload-artifact@v4
         with: { name: Glebia-android, path: dist/*.apk, if-no-files-found: error }
 
